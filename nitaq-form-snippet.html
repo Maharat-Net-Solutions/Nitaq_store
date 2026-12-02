@@ -1,0 +1,1752 @@
+<style>
+#form.form-wrap,
+#form.form-wrap *{
+  box-sizing:border-box;
+}
+
+#form.form-wrap{
+  --ns-orange:#f26a21;
+  --ns-orange-dark:#d85812;
+  --ns-orange-soft:#fff5ee;
+  --ns-navy:#0b1b3b;
+  --ns-navy-soft:#eef2f8;
+  --ns-text:#0b1b3b;
+  --ns-muted:#69758c;
+  --ns-border:#e1e6ef;
+  --ns-bg:#f5f7fb;
+  --ns-danger:#ef3f2f;
+  --ns-danger-soft:#fff2ef;
+  --ns-warn:#c25a0c;
+  --ns-success:#139b59;
+  --ns-success-soft:#eaf8f0;
+
+  width:100%;
+  margin:0;
+  padding:76px 20px;
+  direction:rtl;
+  color:var(--ns-text);
+  font-family:inherit;
+  overflow:hidden;
+
+  background:
+    radial-gradient(circle at 90% 5%,rgba(242,106,33,.09),transparent 26%),
+    radial-gradient(circle at 5% 100%,rgba(11,27,59,.07),transparent 28%),
+    var(--ns-bg);
+}
+
+#form.form-wrap button,
+#form.form-wrap input{
+  font-family:inherit;
+}
+
+#form.form-wrap button{
+  -webkit-tap-highlight-color:transparent;
+}
+
+.ns-wrap #form.form-wrap > .container{
+  width:100%;
+  max-width:780px;
+  margin:0 auto;
+  padding:0;
+}
+
+.ns-wrap #form .section-head{
+  max-width:650px;
+  margin:0 auto 30px;
+  padding:0;
+  text-align:center;
+}
+
+.ns-wrap #form .section-head h2{
+  margin:0 0 8px !important;
+  padding:0 !important;
+  color:var(--ns-navy);
+  font-size:36px;
+  line-height:1.3;
+  font-weight:900;
+}
+
+.ns-wrap #form .section-head p{
+  margin:0 !important;
+  padding:0 !important;
+  color:var(--ns-muted);
+  font-size:16px;
+  line-height:1.8;
+}
+
+.ns-wrap #form .form-card{
+  overflow-anchor:none;
+  position:relative;
+  width:100%;
+  max-width:none;
+  margin:0;
+  background:#fff;
+  border:1px solid rgba(11,27,59,.09);
+  border-radius:24px;
+  box-shadow:0 24px 70px -35px rgba(11,27,59,.34);
+  overflow:hidden;
+}
+
+.ns-wrap #form .stepper{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  padding:24px 32px 22px;
+  border:0;
+  background:linear-gradient(135deg,var(--ns-navy) 0%,#102952 100%);
+  color:#fff;
+}
+
+.ns-wrap #form .step{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:7px;
+  min-width:0;
+  padding:0;
+  background:transparent;
+  color:rgba(255,255,255,.55);
+  text-align:center;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.3;
+}
+
+.ns-wrap #form .step::before{
+  content:attr(data-step);
+  position:relative;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  height:34px;
+  flex:0 0 34px;
+  background:#1c345d;
+  border:2px solid rgba(255,255,255,.16);
+  border-radius:50%;
+  color:rgba(255,255,255,.7);
+  font-size:13px;
+  font-weight:900;
+  line-height:1;
+  transition:background .25s ease,border-color .25s ease,color .25s ease,transform .25s ease,box-shadow .25s ease;
+}
+
+.ns-wrap #form .step:not(:last-child)::after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  top:16px;
+  right:calc(50% + 22px);
+  width:calc(100% - 44px);
+  height:2px;
+  background:rgba(255,255,255,.13);
+  transform:translateX(-50%);
+}
+
+.ns-wrap #form .step.active{color:#fff}
+
+.ns-wrap #form .step.active::before{
+  background:var(--ns-orange);
+  border-color:var(--ns-orange);
+  color:#fff;
+  box-shadow:0 7px 20px rgba(242,106,33,.35);
+  transform:scale(1.06);
+}
+
+.ns-wrap #form .step.done{color:#fff}
+
+.ns-wrap #form .step.done::before{
+  content:"✓";
+  background:#fff;
+  border-color:#fff;
+  color:var(--ns-navy);
+}
+
+.ns-wrap #form .step-pane{
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:16px;
+  align-items:start;
+  animation:nsFormFadeIn .25s ease;
+}
+
+/* عناصر تاخذ عرض الفورم كامل */
+.ns-wrap #form .step-pane > .card-head,
+.ns-wrap #form .step-pane > .form-actions,
+.ns-wrap #form .step-pane > .est,
+.ns-wrap #form .step-pane > .full,
+.ns-wrap #form .step-pane > [data-orderjd-guard-error]{
+  grid-column:1/-1;
+}
+
+.ns-wrap #form .step-pane > .row-2{display:contents}
+
+.ns-wrap #form .btn-primary{
+  background:linear-gradient(135deg,var(--ns-navy),#142f61) !important;
+  border:0 !important;
+  color:#fff !important;
+  box-shadow:0 13px 28px -16px rgba(11,27,59,.8) !important;
+}
+
+.ns-wrap #form .btn-primary:hover{
+  transform:translateY(-1px);
+  color:#fff !important;
+}
+
+.ns-wrap #form .btn-outline{
+  background:#fff !important;
+  border:1.5px solid var(--ns-border) !important;
+  color:var(--ns-navy) !important;
+}
+
+.ns-wrap #form .btn-outline:hover{background:#f8f9fb !important}
+
+.ns-wrap #form .btn:disabled{opacity:.6;cursor:wait}
+
+.ns-wrap #form .form-body{
+  padding:34px 32px 32px;
+}
+
+.ns-wrap #form .card-head{
+  margin:0 0 24px;
+  padding:0 0 22px;
+  border-bottom:1px solid var(--ns-border);
+}
+
+.ns-wrap #form .card-head h3{
+  margin:0 0 8px !important;
+  padding:0 !important;
+  color:var(--ns-navy);
+  font-size:26px;
+  line-height:1.4;
+  font-weight:900;
+}
+
+.ns-wrap #form .card-head p{
+  margin:0 !important;
+  padding:0 !important;
+  color:var(--ns-muted);
+  font-size:14px;
+  line-height:1.7;
+}
+
+.ns-wrap #form .card-head p .req{
+  color:var(--ns-orange);
+  font-weight:900;
+}
+
+@keyframes nsFormFadeIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.ns-wrap #form .field{
+  position:relative;
+  width:100%;
+  margin-bottom:22px;
+}
+
+.ns-wrap #form .field label{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  margin:0 0 8px !important;
+  padding:0 !important;
+  color:var(--ns-navy);
+  font-size:14px;
+  font-weight:800;
+  line-height:1.5;
+}
+
+.ns-wrap #form .field label .req{color:var(--ns-orange)}
+
+.ns-wrap #form .field input{
+  display:block;
+  width:100%;
+  height:54px;
+  margin:0 !important;
+  padding:0 16px;
+  background:#fff;
+  border:1.5px solid var(--ns-border);
+  border-radius:12px;
+  outline:none;
+  box-shadow:none;
+  color:var(--ns-navy);
+  font-size:15px;
+  direction:rtl;
+  transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+
+.ns-wrap #form .field input.ltr{direction:ltr;text-align:right}
+
+.ns-wrap #form .field input::placeholder{
+  color:#a2aabb;
+  opacity:1;
+}
+
+.ns-wrap #form .field input:hover{border-color:#c9d0dc}
+
+.ns-wrap #form .field input:focus{
+  border-color:var(--ns-orange);
+  box-shadow:0 0 0 4px rgba(242,106,33,.10);
+}
+
+
+.ns-wrap #form .suffix-wrap{position:relative}
+.ns-wrap #form .suffix-wrap input{padding-left:58px}
+.ns-wrap #form .suffix-wrap span{
+  position:absolute;
+  left:16px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--ns-muted);
+  font-size:13px;
+  font-weight:700;
+  pointer-events:none;
+}
+
+.ns-wrap #form .hint{
+  margin:7px 0 0 !important;
+  color:var(--ns-muted);
+  font-size:12.5px;
+  line-height:1.6;
+}
+
+.ns-wrap #form .phone-row{
+  display:flex;
+  align-items:stretch;
+  width:100%;
+  gap:0;
+  direction:ltr;
+}
+
+.ns-wrap #form .phone-prefix{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  min-width:75px;
+  height:54px;
+  padding:0 13px;
+  background:var(--ns-navy-soft);
+  border:1.5px solid var(--ns-border);
+  border-right:1.5px solid var(--ns-border);
+  border-radius:12px 0 0 12px;
+  color:var(--ns-navy);
+  font-size:14px;
+  font-weight:900;
+  direction:ltr;
+}
+
+.ns-wrap #form .phone-row input{
+  border-radius:0 12px 12px 0;
+  direction:ltr;
+  text-align:left;
+}
+
+.ns-wrap #form .choices{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  width:100%;
+}
+
+.ns-wrap #form .choices.cols-3{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.ns-wrap #form .choice{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:52px;
+  height:auto;
+  margin:0 !important;
+  padding:10px 13px !important;
+  background:#fff !important;
+  border:1.5px solid var(--ns-border) !important;
+  border-radius:12px !important;
+  outline:none;
+  color:var(--ns-navy) !important;
+  font-size:14px;
+  font-weight:800;
+  line-height:1.45;
+  cursor:pointer;
+  box-shadow:none !important;
+  transition:color .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .15s ease;
+}
+
+.ns-wrap #form .choice:hover{
+  background:#fffaf7 !important;
+  border-color:rgba(242,106,33,.55) !important;
+}
+
+.ns-wrap #form .choice:focus-visible{
+  outline:3px solid rgba(242,106,33,.45);
+  outline-offset:2px;
+}
+
+.ns-wrap #form .choice:active{transform:scale(.985)}
+
+.ns-wrap #form .choice.selected,
+.ns-wrap #form .choice.selected:hover,
+.ns-wrap #form .choice.selected:focus{
+  background:var(--ns-navy) !important;
+  border-color:var(--ns-navy) !important;
+  color:#fff !important;
+  box-shadow:0 8px 22px -13px rgba(11,27,59,.75) !important;
+}
+
+.ns-wrap #form .field.has-error input{
+  background:var(--ns-danger-soft);
+  border-color:var(--ns-danger) !important;
+  box-shadow:0 0 0 3px rgba(239,63,47,.06);
+}
+
+.ns-wrap #form .field.has-error .phone-prefix{border-color:var(--ns-danger)}
+
+.ns-wrap #form .field.has-error .choice:not(.selected){
+  border-color:rgba(239,63,47,.60) !important;
+}
+
+.ns-wrap #form .field.has-warn input{
+  background:var(--ns-orange-soft);
+  border-color:var(--ns-orange) !important;
+}
+
+.ns-wrap #form .field-error{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  width:100%;
+  margin-top:8px;
+  padding:9px 12px;
+  background:var(--ns-danger-soft);
+  border-radius:9px;
+  color:var(--ns-danger);
+  font-size:12.5px;
+  font-weight:800;
+  line-height:1.5;
+}
+
+.ns-wrap #form .field-error.is-warn{
+  background:var(--ns-orange-soft);
+  color:var(--ns-warn);
+}
+
+.ns-wrap #form .field-error[hidden]{display:none !important}
+
+.ns-wrap #form .field-error::before{
+  content:"!";
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:15px;
+  height:15px;
+  flex:0 0 15px;
+  border:1.7px solid currentColor;
+  border-radius:50%;
+  font-size:10px;
+  font-weight:900;
+  line-height:1;
+}
+
+/* الموافقات */
+.ns-wrap #form .check{
+  display:flex !important;
+  align-items:flex-start !important;
+  gap:10px !important;
+  margin:0 0 12px !important;
+  color:var(--ns-navy);
+  font-size:14px !important;
+  font-weight:700 !important;
+  line-height:1.6;
+  cursor:pointer;
+}
+
+.ns-wrap #form .field .check input{
+  width:20px !important;
+  height:20px !important;
+  flex:0 0 20px;
+  margin:2px 0 0 !important;
+  padding:0 !important;
+  accent-color:var(--ns-orange);
+  cursor:pointer;
+}
+
+.ns-wrap #form .check a{color:var(--ns-orange);font-weight:800}
+
+/* مؤشر الأهلية (يظهر فقط لما revealRules = true) */
+.ns-wrap #form .est{
+  margin:4px 0 6px;
+  padding:16px 18px;
+  border:1.5px solid var(--ns-border);
+  border-radius:14px;
+  background:var(--ns-navy-soft);
+}
+
+.ns-wrap #form .est[hidden]{display:none !important}
+
+.ns-wrap #form .est-nums{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+}
+
+.ns-wrap #form .est-nums small{
+  display:block;
+  color:var(--ns-muted);
+  font-size:11.5px;
+  font-weight:700;
+}
+
+.ns-wrap #form .est-nums b{
+  color:var(--ns-navy);
+  font-size:18px;
+  font-weight:900;
+}
+
+.ns-wrap #form .est-verdict{
+  margin-top:12px;
+  padding:10px 12px;
+  border-radius:10px;
+  background:#fff;
+  font-size:13px;
+  font-weight:800;
+}
+
+.ns-wrap #form .est.ok{border-color:var(--ns-success)}
+.ns-wrap #form .est.ok .est-verdict{background:var(--ns-success-soft);color:var(--ns-success)}
+.ns-wrap #form .est.bad{border-color:var(--ns-danger)}
+.ns-wrap #form .est.bad .est-verdict{background:var(--ns-danger-soft);color:var(--ns-danger)}
+
+/* حقل مخفي لصيد البوتات */
+.ns-wrap #form .ns-hp{
+  position:absolute !important;
+  top:0 !important;
+  right:0 !important;
+  width:1px !important;
+  height:1px !important;
+  overflow:hidden !important;
+  clip-path:inset(50%) !important;
+  white-space:nowrap !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+}
+
+.ns-wrap #form .form-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:11px;
+  margin-top:30px;
+}
+
+.ns-wrap #form .form-actions .single{grid-column:1/-1}
+
+.ns-wrap #form .btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:55px;
+  margin:0 !important;
+  padding:12px 20px !important;
+  border-radius:12px !important;
+  outline:none;
+  font-size:15px;
+  font-weight:900;
+  line-height:1.2;
+  cursor:pointer;
+  transition:transform .17s ease,box-shadow .17s ease,background .17s ease;
+}
+
+.ns-wrap #form .btn-gold{
+  background:linear-gradient(135deg,var(--ns-orange),#ff7a2d) !important;
+  border:0 !important;
+  color:#fff !important;
+  box-shadow:0 13px 28px -15px rgba(242,106,33,.8) !important;
+}
+
+.ns-wrap #form .btn-gold:hover{
+  background:linear-gradient(135deg,var(--ns-orange-dark),var(--ns-orange)) !important;
+  transform:translateY(-1px);
+}
+
+.ns-wrap #form .btn:active{transform:scale(.99)}
+
+.ns-wrap #form .success{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:360px;
+  padding:58px 25px;
+  text-align:center;
+}
+
+.ns-wrap #form .success svg{
+  width:74px;
+  height:74px;
+  margin:0 auto 20px;
+  padding:17px;
+  background:#eaf8f0;
+  border-radius:50%;
+  color:var(--ns-success);
+}
+
+.ns-wrap #form .success h3{
+  margin:0 0 8px !important;
+  color:var(--ns-navy);
+  font-size:27px;
+  font-weight:900;
+}
+
+.ns-wrap #form .success p{
+  max-width:440px;
+  margin:0 !important;
+  color:#5b6783 !important;
+  font-size:15px;
+  line-height:1.8;
+}
+
+.ns-wrap #form .success.rejected{
+  min-height:360px;
+  padding:58px 25px;
+  background:
+    radial-gradient(circle at 50% 36%,rgba(239,63,47,.07),transparent 34%),
+    #fff;
+}
+
+.ns-wrap #form .success.rejected svg{
+  width:84px;
+  height:84px;
+  margin-bottom:22px;
+  padding:19px;
+  background:var(--ns-danger-soft);
+  border:1px solid rgba(239,63,47,.13);
+  color:var(--ns-danger);
+  box-shadow:0 14px 35px -20px rgba(239,63,47,.55);
+}
+
+.ns-wrap #form .success.rejected h3{
+  max-width:520px;
+  margin:0 !important;
+  color:var(--ns-navy);
+  font-size:28px;
+  font-weight:900;
+  line-height:1.55;
+}
+
+.ns-wrap #form .success.offer{
+  min-height:360px;
+  padding:50px 25px;
+  background:#fff;
+}
+
+.ns-wrap #form .success.offer .offer-icon{
+  font-size:64px;
+  line-height:1;
+  margin-bottom:18px;
+}
+
+.ns-wrap #form .success.offer h3{
+  max-width:460px;
+  font-size:19px;
+  line-height:1.9;
+  font-weight:800;
+  color:var(--ns-text);
+}
+
+.ns-wrap #form .reasons{
+  list-style:none;
+  width:100%;
+  max-width:440px;
+  margin:18px auto 0;
+  padding:0;
+  text-align:right;
+}
+
+.ns-wrap #form .reasons li{
+  margin:0 0 8px;
+  padding:10px 14px;
+  background:var(--ns-danger-soft);
+  border-radius:10px;
+  color:var(--ns-danger);
+  font-size:13.5px;
+  font-weight:800;
+}
+
+.ns-wrap #form .store-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:26px;
+  padding:16px 34px;
+  background:linear-gradient(135deg,var(--ns-orange),#ff7a2d);
+  border:0;
+  border-radius:999px;
+  color:#fff;
+  font-size:16px;
+  font-weight:900;
+  text-decoration:none;
+  cursor:pointer;
+  box-shadow:0 14px 30px -14px rgba(242,106,33,.65);
+  transition:transform .17s ease,box-shadow .17s ease,background .17s ease;
+}
+
+.ns-wrap #form .store-btn:hover{
+  background:linear-gradient(135deg,var(--ns-orange-dark),var(--ns-orange));
+  transform:translateY(-1px);
+  color:#fff;
+}
+
+.ns-wrap #form .field[hidden]{display:none !important}
+
+@media (prefers-reduced-motion:reduce){
+  .ns-wrap #form .step-pane{animation:none}
+}
+
+@media(max-width:767px){
+  #form.form-wrap{padding:48px 14px}
+  .ns-wrap #form .section-head{margin-bottom:23px}
+  .ns-wrap #form .section-head h2{font-size:28px}
+  .ns-wrap #form .section-head p{font-size:14px}
+  .ns-wrap #form .form-card{border-radius:19px}
+  .ns-wrap #form .stepper{padding:20px 16px 18px}
+  .ns-wrap #form .step{font-size:10.5px}
+  .ns-wrap #form .form-body{padding:26px 17px 24px}
+  .ns-wrap #form .card-head h3{font-size:23px}
+  .ns-wrap #form .field input{height:52px;font-size:16px}
+  .ns-wrap #form .phone-prefix{min-width:70px;height:52px}
+  .ns-wrap #form .choice{min-height:50px;padding:9px 7px !important;font-size:13px}
+  .ns-wrap #form .form-actions{margin-top:25px}
+  .ns-wrap #form .step-pane{grid-template-columns:1fr}
+  .ns-wrap #form .est-nums b{font-size:15px}
+}
+
+@media(max-width:420px){
+  #form.form-wrap{padding-left:10px;padding-right:10px}
+  .ns-wrap #form .form-body{padding-left:14px;padding-right:14px}
+  .ns-wrap #form .stepper{padding-left:12px;padding-right:12px}
+  .ns-wrap #form .step::before{width:31px;height:31px;flex-basis:31px}
+  .ns-wrap #form .step:not(:last-child)::after{top:15px}
+  .ns-wrap #form .step{font-size:9.8px}
+  .ns-wrap #form .choices.cols-3{grid-template-columns:1fr}
+  .ns-wrap #form .est-nums{grid-template-columns:1fr}
+}
+</style>
+
+<div class="ns-wrap" id="form-but">
+  <section id="form" class="form-wrap">
+    <div class="container">
+      <div class="section-head">
+        <h2>تحقق من أهليتك الآن</h2>
+        <p>عبّي البيانات ونعطيك الجواب على طول</p>
+      </div>
+
+      <div class="form-card">
+        <div class="stepper">
+          <div class="step active" data-step="1">خطوة 1 من 3</div>
+          <div class="step" data-step="2">خطوة 2 من 3</div>
+          <div class="step" data-step="3">خطوة 3 من 3</div>
+        </div>
+
+        <div class="form-body" id="formBody">
+
+          <!-- حقل مخفي لصيد البوتات: الإنسان ما يشوفه ولا يعبّيه -->
+          <div class="ns-hp" aria-hidden="true">
+            <label>Website <input id="nsWebsite" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <!-- الخطوة 1: البيانات الشخصية -->
+          <div class="step-pane" data-pane="1">
+            <div class="card-head">
+              <h3>عبّئ بياناتك الآن</h3>
+              <p>الحقول التي عليها <span class="req">*</span> مطلوبة.</p>
+            </div>
+
+            <div class="field full" data-field="applicant">
+              <label>صفة المقدم <span class="req">*</span></label>
+              <div class="choices" data-name="applicant">
+                <button type="button" class="choice" data-val="سعودي">سعودي</button>
+                <button type="button" class="choice" data-val="مقيم">مقيم</button>
+              </div>
+              <div class="field-error" data-error="applicant" hidden>يرجى تحديد صفة المقدم.</div>
+            </div>
+
+            <div class="field" data-field="fullName">
+              <label>الاسم الثلاثي <span class="req">*</span></label>
+              <input id="fullName" placeholder="أدخل اسمك الثلاثي" autocomplete="name">
+              <p class="hint">كما في الهوية، بالحروف العربية.</p>
+              <div class="field-error" data-error="fullName" hidden>يرجى إدخال الاسم الثلاثي.</div>
+            </div>
+
+            <div class="field" data-field="phone">
+              <label>رقم الجوال <span class="req">*</span></label>
+              <div class="phone-row">
+                <div class="phone-prefix">+966</div>
+                <input id="phone" placeholder="5XXXXXXXX" maxlength="10" dir="ltr" inputmode="numeric" autocomplete="tel-national">
+              </div>
+              <div class="field-error" data-error="phone" hidden>يرجى إدخال رقم الجوال.</div>
+            </div>
+
+            <div class="field" data-field="age">
+              <label>العمر <span class="req">*</span></label>
+              <input id="age" inputmode="numeric" maxlength="3" placeholder="أدخل عمرك">
+              <div class="field-error" data-error="age" hidden>يرجى إدخال العمر.</div>
+            </div>
+
+            <div class="row-2">
+              <div class="field" data-field="nationalId">
+                <label><span id="idLabel">رقم الهوية الوطنية</span> <span class="req">*</span></label>
+                <input id="nationalId" class="ltr" inputmode="numeric" maxlength="10" placeholder="10 أرقام">
+                <div class="field-error" data-error="nationalId" hidden></div>
+              </div>
+
+              <div class="field" data-field="iqamaExpiry" hidden>
+                <label>تاريخ انتهاء الإقامة <span class="req">*</span></label>
+                <input id="iqamaExpiry" type="date">
+                <div class="field-error" data-error="iqamaExpiry" hidden></div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary single" id="next1">التالي</button>
+            </div>
+          </div>
+
+          <!-- الخطوة 2: الدخل والالتزامات -->
+          <div class="step-pane" data-pane="2" style="display:none">
+            <div class="card-head">
+              <h3>دخلك والتزاماتك</h3>
+              <p>نحسب أهليتك من راتبك وأقساطك الحالية.</p>
+            </div>
+
+            <div class="field" data-field="salary">
+              <label>الراتب الشهري <span class="req">*</span></label>
+              <div class="suffix-wrap">
+                <input id="salary" class="ltr" inputmode="numeric" maxlength="7" placeholder="0">
+                <span>ريال</span>
+              </div>
+              <div class="field-error" data-error="salary" hidden>يرجى إدخال الراتب الشهري.</div>
+            </div>
+
+            <div class="field" data-field="obligations">
+              <label>الالتزامات الشهرية <span class="req">*</span></label>
+              <div class="suffix-wrap">
+                <input id="obligations" class="ltr" inputmode="numeric" maxlength="7" placeholder="0">
+                <span>ريال</span>
+              </div>
+              <p class="hint">مجموع أقساطك الشهرية الحالية (قروض، سيارة، بطاقات، تقسيط). اكتب 0 إذا ما عليك شي.</p>
+              <div class="field-error" data-error="obligations" hidden>يرجى إدخال الالتزامات الشهرية.</div>
+            </div>
+
+            <div class="field" data-field="mortgage">
+              <label>هل لديك تمويل عقاري حاليًا؟ <span class="req">*</span></label>
+              <div class="choices" data-name="mortgage">
+                <button type="button" class="choice" data-val="لا">لا</button>
+                <button type="button" class="choice" data-val="نعم">نعم</button>
+              </div>
+              <div class="field-error" data-error="mortgage" hidden>يرجى تحديد إذا كان لديك تمويل عقاري حاليًا.</div>
+            </div>
+
+            <div class="field" data-field="simah">
+              <label>هل عليك أي تعثّر أو تأخّر في السداد مسجّل في سمة؟ <span class="req">*</span></label>
+              <div class="choices" data-name="simah">
+                <button type="button" class="choice" data-val="لا">لا</button>
+                <button type="button" class="choice" data-val="نعم">نعم</button>
+              </div>
+              <div class="field-error" data-error="simah" hidden>يرجى الإجابة على هذا السؤال.</div>
+            </div>
+
+            <div class="est" id="nsEst" hidden aria-live="polite">
+              <div class="est-nums">
+                <div><small>التزاماتك من راتبك</small><b id="nsEstDbr">–</b></div>
+                <div><small>الحد المسموح</small><b id="nsEstCap">–</b></div>
+                <div><small>أقصى قسط جديد</small><b id="nsEstRoom">–</b></div>
+              </div>
+              <div class="est-verdict" id="nsEstVerdict">عبّي الراتب والالتزامات عشان نحسب أهليتك.</div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-outline" data-back="1">السابق</button>
+              <button type="button" class="btn btn-primary" id="next2">التالي</button>
+            </div>
+          </div>
+
+          <!-- الخطوة 3: العمل والتأكيد -->
+          <div class="step-pane" data-pane="3" style="display:none">
+            <div class="card-head">
+              <h3>عملك والتأكيد</h3>
+              <p>آخر خطوة، وبعدها يوصلك الرد.</p>
+            </div>
+
+            <div class="field full" data-field="workType">
+              <label>جهة العمل <span class="req">*</span></label>
+              <div class="choices cols-3" data-name="workType">
+                <button type="button" class="choice" data-val="حكومي">حكومي</button>
+                <button type="button" class="choice" data-val="خاص">خاص (مسجّل في التأمينات)</button>
+                <button type="button" class="choice" data-val="متقاعد">متقاعد</button>
+              </div>
+              <div class="field-error" data-error="workType" hidden>يرجى اختيار جهة العمل.</div>
+            </div>
+
+            <div class="field" data-field="govType" hidden>
+              <label>نوع الوظيفة الحكومية <span class="req">*</span></label>
+              <div class="choices" data-name="govType">
+                <button type="button" class="choice" data-val="مدني">مدني</button>
+                <button type="button" class="choice" data-val="عسكري">عسكري</button>
+              </div>
+              <div class="field-error" data-error="govType" hidden>يرجى اختيار نوع الوظيفة الحكومية.</div>
+            </div>
+
+            <div class="field" data-field="service" hidden>
+              <label>مدة الخدمة في وظيفتك الحالية <span class="req">*</span></label>
+              <div class="choices" data-name="service">
+                <button type="button" class="choice" data-val="أقل من 3 شهور">أقل من 3 شهور</button>
+                <button type="button" class="choice" data-val="3 شهور أو أكثر">3 شهور أو أكثر</button>
+              </div>
+              <div class="field-error" data-error="service" hidden>يرجى تحديد مدة الخدمة.</div>
+            </div>
+
+            <div class="field full" data-field="terms">
+              <label class="check"><input type="checkbox" id="terms"> <span>أوافق على <a href="#" target="_blank" rel="noopener" id="termsLink">سياسة الخصوصية والشروط والأحكام</a></span></label>
+              <label class="check"><input type="checkbox" id="marketing"> <span>أرغب في استلام العروض والرسائل الترويجية (اختياري)</span></label>
+              <div class="field-error" data-error="terms" hidden>يلزم الموافقة على الشروط والأحكام لتقديم الطلب.</div>
+            </div>
+
+            <div class="field full" data-field="captcha" hidden>
+              <label>التحقق الأمني <span class="req">*</span></label>
+              <div id="nsTurnstile"></div>
+              <div class="field-error" data-error="captcha" hidden>يرجى إكمال التحقق الأمني.</div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-outline" data-back="2">السابق</button>
+              <button type="button" class="btn btn-gold" id="submitBtn">تقديم الطلب</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* =====================================================================
+     الإعدادات وشروط القبول — عدّلها من هنا فقط
+     ===================================================================== */
+  const NS_CFG = {
+    minSalary: 3600,                 // الحد الأدنى للراتب
+    maxDbr: 0.40,                    // الالتزامات الحالية ما تتجاوز 40% من الراتب
+    minAge: 20,                      // نفس "عمرك +20" في أعلى الصفحة
+    minTenureMonths: { 'حكومي':0, 'خاص':3, 'متقاعد':0 }, // الحكومي من أول شهر، الخاص 3 أشهر
+    requireCleanSimah: true,         // لا تعثّر ولا تأخّر في سمة
+    revealRules: false,              // false: يرفض بدون ما يكشف السبب (مثل الفورم السابق). true: يعرض السبب ومؤشر الأهلية
+    serverGuard: false,              // false = تجاوز فحص السيرفر (ns_orderjd_guard) والاعتماد على شروط الفورم فقط
+    whatsapp: '966539663100',
+    termsUrl: '',                    // رابط صفحة الشروط والخصوصية
+    turnstileSiteKey: '',            // مفتاح Cloudflare Turnstile (اتركه فاضي لإخفاء التحقق الأمني)
+    tiers: { hot:70, warm:45 },      // حدود تصنيف الطلب
+    trackValue: 30000
+  };
+  // تقدر تغيّر أي إعداد من خارج الكود: window.NS_FORM_CONFIG = { revealRules:true }
+  if(window.NS_FORM_CONFIG) Object.assign(NS_CFG, window.NS_FORM_CONFIG);
+
+  // لا تخزن أسباب الرفض في المتصفح ولا ترسلها إلى أدوات التتبع.
+  const NS_ORDERJD_STORE_URL = 'https://nitaqstore.com/%d9%86%d8%b7%d8%a7%d9%82-%d8%b3%d8%aa%d9%88%d8%b1-%d9%84%d9%84%d8%aa%d8%ac%d8%a7%d8%b1%d8%a9-%d9%88%d8%a7%d9%84%d8%aa%d9%82%d8%b3%d9%8a%d8%b7/ntaqaljwza-shop/';
+  const NS_ORDERJD_OFFER = 'عميلنا العزيز، يمكنك استكمال التقسيط بسهولة من خلال متجرنا الإلكتروني والاستفادة من خيارات الدفع المتاحة.';
+  const UTM_KEYS = ['utm_source','utm_medium','utm_campaign','utm_id','utm_content','utm_term','ttclid','fbclid','gclid','sccid'];
+
+  function formatRemaining(seconds){
+    const minutes = Math.max(1,Math.ceil(Number(seconds || 0)/60));
+    const days = Math.floor(minutes/1440);
+    const hours = Math.floor((minutes%1440)/60);
+    const mins = minutes%60;
+    if(days) return days+' يوم'+(hours ? ' و'+hours+' ساعة' : '');
+    if(hours) return hours+' ساعة'+(mins ? ' و'+mins+' دقيقة' : '');
+    return mins+' دقيقة';
+  }
+
+  // تحويل الأرقام العربية/الفارسية إلى إنجليزية
+  function toLatin(s){
+    return String(s == null ? '' : s)
+      .replace(/[٠-٩]/g,d => d.charCodeAt(0) - 1632)
+      .replace(/[۰-۹]/g,d => d.charCodeAt(0) - 1776);
+  }
+  const digits = s => toLatin(s).replace(/\D/g,'');
+
+  // خوارزمية التحقق من رقم الهوية/الإقامة السعودي
+  function saudiIdChecksum(id){
+    if(!/^\d{10}$/.test(id)) return false;
+    let sum = 0;
+    for(let i=0;i<10;i++){
+      let d = Number(id[i]);
+      if(i % 2 === 0){ d *= 2; if(d > 9) d -= 9; }
+      sum += d;
+    }
+    return sum % 10 === 0;
+  }
+
+  // حفظ مصدر الزيارة (UTM / ttclid) أول ما يدخل العميل
+  function readTracking(){
+    const out = {};
+    let stored = {};
+    try{ stored = JSON.parse(sessionStorage.getItem('ns_form_utm') || '{}') || {}; }catch(e){}
+    try{
+      const qs = new URLSearchParams(window.location.search);
+      UTM_KEYS.forEach(k => { out[k] = qs.get(k) || stored[k] || ''; });
+      sessionStorage.setItem('ns_form_utm',JSON.stringify(out));
+    }catch(e){
+      UTM_KEYS.forEach(k => { out[k] = stored[k] || ''; });
+    }
+    return out;
+  }
+
+  function initNitaqForm(){
+    const root = document.querySelector('#form.form-wrap');
+    if(!root || root.dataset.nsFormReady === '1') return;
+
+    root.dataset.nsFormReady = '1';
+
+    const data = Object.assign({
+      applicant:'',
+      fullName:'',
+      phone:'',
+      age:'',
+      nationalId:'',
+      iqamaExpiry:'',
+      salary:'',
+      obligations:'',
+      mortgage:'',
+      simah:'',
+      workType:'',
+      govType:'',
+      service:'',
+      terms:'',
+      marketing:'',
+      id_checksum:'',
+      lead_score:'',
+      lead_tier:'',
+      cf_turnstile:'',
+      website:''
+    }, readTracking());
+
+    const q = selector => root.querySelector(selector);
+    const qa = selector => root.querySelectorAll(selector);
+
+    let current = 1;
+    let idWarnAck = false;
+
+    const SCROLL_OFFSET = 80;
+
+    function keepFormInView(){
+      const card = q('.form-card');
+      if(!card) return;
+      requestAnimationFrame(function(){
+        const top = card.getBoundingClientRect().top;
+        if(top < SCROLL_OFFSET - 4){
+          window.scrollTo({ top: Math.max(0, window.pageYOffset + top - SCROLL_OFFSET), behavior:'auto' });
+        }
+      });
+    }
+
+    function hideStepper(){
+      const stepper = q('.stepper');
+      if(stepper) stepper.style.display = 'none';
+    }
+
+    function showStep(n){
+      current = n;
+      qa('.step-pane').forEach(pane => { pane.style.display = 'none'; });
+      const pane = q('[data-pane="'+n+'"]');
+      if(pane) pane.style.display = '';
+      qa('.step').forEach(st => {
+        const sn = Number(st.dataset.step);
+        st.classList.remove('active','done');
+        if(sn === n) st.classList.add('active');
+        else if(sn < n) st.classList.add('done');
+      });
+      if(n === 2) renderEstimate();
+      keepFormInView();
+    }
+
+    /* ---------------- حماية السيرفر (كما في الفورم السابق) ---------------- */
+    let nsOrderjdNonce = '';
+    const NS_ORDERJD_AJAX = (window.NitaqPage2Ajax && window.NitaqPage2Ajax.ajax_url)
+      ? window.NitaqPage2Ajax.ajax_url
+      : window.location.origin + '/wp-admin/admin-ajax.php';
+
+    async function guardPost(fields){
+      const params = new URLSearchParams();
+      Object.keys(fields).forEach(key => params.set(key,String(fields[key] == null ? '' : fields[key])));
+      const response = await fetch(NS_ORDERJD_AJAX,{
+        method:'POST',
+        credentials:'same-origin',
+        cache:'no-store',
+        headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+        body:params.toString()
+      });
+      const raw = await response.text();
+      let result;
+      try{ result = JSON.parse(raw); }
+      catch(e){
+        console.warn('[NS form] رد السيرفر مش JSON', { action: fields.action, phase: fields.phase, status: response.status, body: raw.slice(0,300) });
+        throw new Error('تعذر التحقق حاليًا. يرجى المحاولة مرة أخرى.');
+      }
+      if(!response.ok || !result || result.success !== true){
+        console.warn('[NS form] السيرفر رفض الطلب', { action: fields.action, phase: fields.phase, status: response.status, body: result });
+        const err = new Error((result && result.data && result.data.message)
+          ? result.data.message : 'تعذر التحقق حاليًا. يرجى المحاولة مرة أخرى.');
+        err.code = result && result.data ? result.data.code : '';
+        throw err;
+      }
+      return result.data || {};
+    }
+
+    async function guardRequest(phase,button,extra){
+      // وضع المعاينة فقط (خارج ووردبريس)
+      if(window.NS_FORM_PREVIEW || !NS_CFG.serverGuard) return { status:'allowed' };
+      if(button) button.disabled = true;
+      try{
+        if(!nsOrderjdNonce){
+          const init = await guardPost({action:'ns_orderjd_guard_bootstrap'});
+          if(!init.nonce) throw new Error('تعذر التحقق حاليًا. يرجى المحاولة مرة أخرى.');
+          nsOrderjdNonce = init.nonce;
+        }
+        const request = Object.assign({},data,extra || {},{
+          action:'ns_orderjd_guard_request',phase:phase,nonce:nsOrderjdNonce
+        });
+        try{
+          return await guardPost(request);
+        }catch(err){
+          if(err.code !== 'invalid_nonce') throw err;
+          const init = await guardPost({action:'ns_orderjd_guard_bootstrap'});
+          if(!init.nonce) throw err;
+          nsOrderjdNonce = init.nonce;
+          request.nonce = nsOrderjdNonce;
+          return await guardPost(request);
+        }
+      }finally{
+        if(button && button.isConnected) button.disabled = false;
+      }
+    }
+
+    function showGuardError(message){
+      const pane = q('[data-pane="'+current+'"]');
+      if(!pane) return;
+      let el = pane.querySelector('[data-orderjd-guard-error]');
+      if(!el){
+        el = document.createElement('div');
+        el.className = 'field-error';
+        el.setAttribute('role','alert');
+        el.setAttribute('data-orderjd-guard-error','1');
+        const actions = pane.querySelector('.form-actions');
+        if(actions) actions.parentNode.insertBefore(el,actions);
+        else pane.appendChild(el);
+      }
+      el.textContent = message || 'تعذر التحقق حاليًا. يرجى المحاولة مرة أخرى.';
+      el.hidden = false;
+    }
+
+    function clearGuardError(){
+      qa('[data-orderjd-guard-error]').forEach(el => { el.hidden = true; });
+    }
+
+    function showBlockedMessage(seconds){
+      hideStepper();
+      keepFormInView();
+      const formBody = q('#formBody');
+      if(!formBody) return;
+      const timeLabel = formatRemaining(seconds);
+      formBody.innerHTML =
+        '<div class="success rejected">' +
+          '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">' +
+            '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>' +
+          '</svg>' +
+          '<h3>تم إيقاف إعادة التقديم مؤقتًا</h3>' +
+          '<p>يمكنك إعادة التقديم بعد ' + timeLabel + '، أو استكمال التقسيط من خلال متجرنا الإلكتروني.</p>' +
+          '<a class="store-btn" href="' + NS_ORDERJD_STORE_URL + '">اطلب الآن عبر متجرنا الإلكتروني</a>' +
+        '</div>';
+    }
+
+    async function guardStep(phase,button,extra){
+      clearGuardError();
+      try{
+        const result = await guardRequest(phase,button,extra);
+        if(result.status === 'blocked'){
+          showBlockedMessage(result.remaining_seconds);
+          return false;
+        }
+        if(result.status === 'rejected'){
+          showOfferMessage();
+          return false;
+        }
+        if(result.status !== 'allowed') throw new Error('تعذر التحقق حاليًا. يرجى المحاولة مرة أخرى.');
+        return true;
+      }catch(err){
+        showGuardError(err && err.message ? err.message : 'تعذر التحقق حاليًا. يرجى المحاولة مرة أخرى.');
+        return false;
+      }
+    }
+
+    /* ---------------- رسائل الحقول ---------------- */
+    function fieldEl(name){ return q('.field[data-field="'+name+'"]'); }
+    function errorEl(name){ return q('.field-error[data-error="'+name+'"]'); }
+
+    function showError(name,message){
+      const field = fieldEl(name);
+      const error = errorEl(name);
+      if(field){ field.classList.add('has-error'); field.classList.remove('has-warn'); }
+      if(error){ error.textContent = message; error.classList.remove('is-warn'); error.hidden = false; }
+    }
+
+    function showWarn(name,message){
+      const field = fieldEl(name);
+      const error = errorEl(name);
+      if(field){ field.classList.add('has-warn'); field.classList.remove('has-error'); }
+      if(error){ error.textContent = message; error.classList.add('is-warn'); error.hidden = false; }
+    }
+
+    function clearError(name){
+      const field = fieldEl(name);
+      const error = errorEl(name);
+      if(field) field.classList.remove('has-error','has-warn');
+      if(error){ error.hidden = true; error.classList.remove('is-warn'); }
+    }
+
+    /* ---------------- التحقق من الحقول ---------------- */
+    function normalizePhone(value){
+      let d = digits(value);
+      if(d.startsWith('00966')) d = d.slice(5);
+      if(d.startsWith('966')) d = d.slice(3);
+      if(d.length === 10 && d.startsWith('0')) d = d.slice(1);
+      return d;
+    }
+
+    function validateName(show){
+      const el = q('#fullName');
+      const value = (el ? el.value : '').replace(/\s+/g,' ').trim();
+      data.fullName = value;
+      if(!value){ if(show) showError('fullName','يرجى إدخال الاسم الثلاثي.'); return false; }
+      if(!/^[ء-يً-ْ\s]+$/.test(value)){ if(show) showError('fullName','يرجى كتابة الاسم بالحروف العربية فقط.'); return false; }
+      if(value.split(' ').filter(Boolean).length < 3){ if(show) showError('fullName','يرجى كتابة الاسم الثلاثي كاملًا.'); return false; }
+      clearError('fullName');
+      return true;
+    }
+
+    function validatePhone(show){
+      const el = q('#phone');
+      const value = normalizePhone(el ? el.value : '');
+      data.phone = value;
+      if(!value){ if(show) showError('phone','يرجى إدخال رقم الجوال.'); return false; }
+      if(!/^5\d{8}$/.test(value)){ if(show) showError('phone','رقم الجوال غير صحيح. أدخل رقمًا مثل 5XXXXXXXX.'); return false; }
+      clearError('phone');
+      return true;
+    }
+
+    function validateAge(show){
+      const el = q('#age');
+      const value = digits(el ? el.value : '');
+      data.age = value;
+      if(value === ''){ if(show) showError('age','يرجى إدخال العمر.'); return false; }
+      const ageNum = Number(value);
+      if(!Number.isInteger(ageNum) || ageNum < 1 || ageNum > 120){ if(show) showError('age','يرجى إدخال عمر صحيح.'); return false; }
+      clearError('age');
+      return true;
+    }
+
+    // يرجع true أو false أو 'warn' (الخوارزمية ما نجحت، ويقدر يكمل بعد التنبيه)
+    function validateNationalId(show){
+      const el = q('#nationalId');
+      const value = digits(el ? el.value : '');
+      if(el) el.value = value;
+      data.nationalId = value;
+      const isCitizen = data.applicant !== 'مقيم';
+      const label = isCitizen ? 'رقم الهوية الوطنية' : 'رقم الإقامة';
+      if(!value){ if(show) showError('nationalId','يرجى إدخال ' + label + '.'); return false; }
+      if(value.length !== 10){ if(show) showError('nationalId',label + ' يتكون من 10 أرقام.'); return false; }
+      if(data.applicant === 'سعودي' && value[0] !== '1'){ if(show) showError('nationalId','رقم الهوية الوطنية للمواطن يبدأ بـ 1.'); return false; }
+      if(data.applicant === 'مقيم' && value[0] !== '2'){ if(show) showError('nationalId','رقم الإقامة يبدأ بـ 2.'); return false; }
+      const ok = saudiIdChecksum(value);
+      data.id_checksum = ok ? '1' : '0';
+      if(!ok){
+        if(show) showWarn('nationalId','تنبيه: قد يكون الرقم الذي أدخلته غير صحيح. راجعه، أو اضغط التالي مرة ثانية للمتابعة.');
+        return 'warn';
+      }
+      clearError('nationalId');
+      return true;
+    }
+
+    function validateIqama(show){
+      if(data.applicant !== 'مقيم'){ data.iqamaExpiry = ''; clearError('iqamaExpiry'); return true; }
+      const el = q('#iqamaExpiry');
+      const value = el ? el.value : '';
+      data.iqamaExpiry = value;
+      if(!value){ if(show) showError('iqamaExpiry','يرجى إدخال تاريخ انتهاء الإقامة.'); return false; }
+      const exp = new Date(value);
+      if(isNaN(exp.getTime())){ if(show) showError('iqamaExpiry','تاريخ غير صحيح.'); return false; }
+      if(exp <= new Date()){ if(show) showError('iqamaExpiry','الإقامة منتهية، يرجى تجديدها قبل التقديم.'); return false; }
+      const yearAhead = new Date(); yearAhead.setFullYear(yearAhead.getFullYear() + 1);
+      if(exp < yearAhead){ if(show) showWarn('iqamaExpiry','الإقامة تنتهي خلال أقل من سنة؛ قد يُطلب تجديدها أو مدة تقسيط أقصر.'); return true; }
+      clearError('iqamaExpiry');
+      return true;
+    }
+
+    function validateSalary(show){
+      const el = q('#salary');
+      const value = digits(el ? el.value : '');
+      data.salary = value;
+      if(value === ''){ if(show) showError('salary','يرجى إدخال الراتب الشهري.'); return false; }
+      const n = Number(value);
+      if(!n || n <= 0){ if(show) showError('salary','يرجى إدخال راتب شهري صحيح أكبر من صفر.'); return false; }
+      if(n > 500000){ if(show) showError('salary','يرجى مراجعة قيمة الراتب.'); return false; }
+      clearError('salary');
+      return true;
+    }
+
+    function validateObligations(show){
+      const el = q('#obligations');
+      const value = digits(el ? el.value : '');
+      data.obligations = value;
+      if(value === ''){ if(show) showError('obligations','يرجى إدخال الالتزامات الشهرية (اكتب 0 إذا ما عليك شي).'); return false; }
+      if(Number(data.salary) && Number(value) >= Number(data.salary)){ if(show) showError('obligations','الالتزامات لا يمكن أن تساوي الراتب أو تزيد عليه.'); return false; }
+      clearError('obligations');
+      return true;
+    }
+
+    function validateChoice(name,message,show){
+      if(!data[name]){ if(show) showError(name,message); return false; }
+      clearError(name);
+      return true;
+    }
+
+    function validateTerms(show){
+      const el = q('#terms');
+      data.terms = el && el.checked ? 'نعم' : '';
+      const m = q('#marketing');
+      data.marketing = m && m.checked ? 'نعم' : 'لا';
+      if(!data.terms){ if(show) showError('terms','يلزم الموافقة على الشروط والأحكام لتقديم الطلب.'); return false; }
+      clearError('terms');
+      return true;
+    }
+
+    function validateCaptcha(show){
+      if(!NS_CFG.turnstileSiteKey) return true;
+      if(!data.cf_turnstile){ if(show) showError('captcha','يرجى إكمال التحقق الأمني.'); return false; }
+      clearError('captcha');
+      return true;
+    }
+
+    function validateStep(step,show){
+      const results = [];
+      if(step === 1){
+        results.push(validateChoice('applicant','يرجى تحديد صفة المقدم.',show));
+        results.push(validateName(show));
+        results.push(validatePhone(show));
+        results.push(validateAge(show));
+        results.push(validateNationalId(show) !== false);
+        results.push(validateIqama(show));
+      }
+      if(step === 2){
+        results.push(validateSalary(show));
+        results.push(validateObligations(show));
+        results.push(validateChoice('mortgage','يرجى تحديد إذا كان لديك تمويل عقاري حاليًا.',show));
+        results.push(validateChoice('simah','يرجى الإجابة على سؤال سمة.',show));
+      }
+      if(step === 3){
+        results.push(validateChoice('workType','يرجى اختيار جهة العمل.',show));
+        if(data.workType === 'حكومي') results.push(validateChoice('govType','يرجى اختيار نوع الوظيفة الحكومية.',show));
+        if(data.workType === 'خاص') results.push(validateChoice('service','يرجى تحديد مدة الخدمة.',show));
+        results.push(validateTerms(show));
+        results.push(validateCaptcha(show));
+      }
+      return results.every(Boolean);
+    }
+
+    /* ---------------- شروط القبول ---------------- */
+    function ruleFails(step){
+      const f = [];
+      if(step >= 1){
+        if(Number(data.age) < NS_CFG.minAge) f.push('العمر أقل من ' + NS_CFG.minAge + ' سنة.');
+      }
+      if(step >= 2){
+        const sal = Number(data.salary), ob = Number(data.obligations) || 0;
+        if(sal < NS_CFG.minSalary) f.push('الراتب أقل من الحد الأدنى (' + NS_CFG.minSalary.toLocaleString('en-US') + ' ريال).');
+        if(sal && ob / sal >= NS_CFG.maxDbr) f.push('الالتزامات الشهرية (' + Math.round(ob/sal*100) + '٪) وصلت أو تجاوزت ' + Math.round(NS_CFG.maxDbr*100) + '٪ من الراتب.');
+        if(NS_CFG.requireCleanSimah && data.simah === 'نعم') f.push('يوجد تعثّر أو تأخّر مسجّل في سمة.');
+      }
+      if(step >= 3){
+        const minT = NS_CFG.minTenureMonths[data.workType] || 0;
+        if(minT && data.service === 'أقل من 3 شهور') f.push('مدة الخدمة أقل من ' + minT + ' أشهر (شرط القطاع الخاص).');
+      }
+      return f;
+    }
+
+    // رفض محلي: نبلغ السيرفر بالخلفية (عشان يسجل العميل ويطبق مهلة إعادة التقديم إن وجدت) ونعرض البديل
+    function rejectLocal(phase,reasons){
+      if(!window.NS_FORM_PREVIEW && NS_CFG.serverGuard){
+        guardRequest(phase,null,{ client_rejected:'1' }).catch(function(){});
+      }
+      showOfferMessage(NS_CFG.revealRules ? reasons : null);
+    }
+
+    /* ---------------- مؤشر الأهلية (revealRules فقط) ---------------- */
+    function renderEstimate(){
+      const box = q('#nsEst');
+      if(!box) return;
+      box.hidden = !NS_CFG.revealRules;
+      if(!NS_CFG.revealRules) return;
+      const sal = Number(digits(q('#salary').value)), ob = Number(digits(q('#obligations').value)) || 0;
+      const fmt = n => Math.round(n).toLocaleString('en-US') + ' ريال';
+      q('#nsEstCap').textContent = Math.round(NS_CFG.maxDbr*100) + '٪';
+      q('#nsEstDbr').textContent = sal ? Math.round(ob/sal*100) + '٪' : '–';
+      q('#nsEstRoom').textContent = sal ? fmt(Math.max(sal*NS_CFG.maxDbr - ob,0)) : '–';
+      box.classList.remove('ok','bad');
+      const v = q('#nsEstVerdict');
+      if(!sal){ v.textContent = 'عبّي الراتب والالتزامات عشان نحسب أهليتك.'; return; }
+      if(sal < NS_CFG.minSalary){ box.classList.add('bad'); v.textContent = 'الحد الأدنى للراتب ' + NS_CFG.minSalary.toLocaleString('en-US') + ' ريال.'; return; }
+      if(ob/sal >= NS_CFG.maxDbr){ box.classList.add('bad'); v.textContent = 'التزاماتك وصلت ' + Math.round(NS_CFG.maxDbr*100) + '٪ من راتبك، فما يتبقى مجال لقسط جديد.'; return; }
+      box.classList.add('ok');
+      v.textContent = '✓ مؤهل مبدئيًا — تقدر تقسّط بقسط شهري لحد ' + fmt(sal*NS_CFG.maxDbr - ob) + '.';
+    }
+
+    /* ---------------- تقييم الطلب (يُرسل للسيرفر فقط) ---------------- */
+    function scoreLead(){
+      let s = 0;
+      s += ({ 'حكومي':25, 'خاص':20, 'متقاعد':15 })[data.workType] || 0;
+      const sal = Number(data.salary), ob = Number(data.obligations) || 0;
+      s += sal >= 10000 ? 15 : sal >= 6000 ? 10 : 5;
+      const dbr = sal ? ob/sal : 1;
+      s += dbr === 0 ? 25 : dbr <= 0.20 ? 20 : 10;
+      s += 15; // سمة نظيفة (حسب إفادته)
+      if(data.mortgage === 'لا') s += 5;
+      if(data.applicant === 'سعودي') s += 5;
+      s += data.id_checksum === '1' ? 5 : -5;
+      const tier = s >= NS_CFG.tiers.hot ? 'hot' : s >= NS_CFG.tiers.warm ? 'warm' : 'cold';
+      data.lead_score = String(s);
+      data.lead_tier = tier;
+      return { score:s, tier:tier };
+    }
+
+    /* ---------------- رسالة البديل (المتجر) ---------------- */
+    function showOfferMessage(reasons){
+      hideStepper();
+      keepFormInView();
+      const formBody = q('#formBody');
+      if(!formBody) return;
+      const list = (reasons && reasons.length)
+        ? '<ul class="reasons">' + reasons.map(r => '<li>' + r.replace(/[<>&]/g,'') + '</li>').join('') + '</ul>'
+        : '';
+      formBody.innerHTML =
+        '<div class="success offer">' +
+          '<div class="offer-icon">🎁</div>' +
+          '<h3>' + NS_ORDERJD_OFFER + '</h3>' +
+          list +
+          '<a class="store-btn" href="' + NS_ORDERJD_STORE_URL + '">اطلب الآن عبر متجرنا الإلكتروني</a>' +
+        '</div>';
+    }
+
+    function focusFirstError(){
+      const pane = q('[data-pane="'+current+'"]');
+      if(!pane) return;
+      const first = pane.querySelector('.field.has-error');
+      if(!first) return;
+      const input = first.querySelector('input:not([type=checkbox]), .choice');
+      const rect = first.getBoundingClientRect();
+      if(rect.top < 0 || rect.bottom > window.innerHeight){
+        first.scrollIntoView({behavior:'smooth',block:'center'});
+      }
+      if(input && input.tagName === 'INPUT') input.focus({preventScroll:true});
+    }
+
+    function resetChoice(name){
+      data[name] = '';
+      clearError(name);
+      qa('.choices[data-name="'+name+'"] .choice').forEach(item => {
+        item.classList.remove('selected');
+        item.setAttribute('aria-pressed','false');
+      });
+    }
+
+    function updateWorkFields(){
+      const gov = fieldEl('govType');
+      const service = fieldEl('service');
+      const isGov = data.workType === 'حكومي';
+      const isPrivate = data.workType === 'خاص';   // الحكومي مقبول من أول شهر، فما نسأله عن المدة
+      if(gov) gov.hidden = !isGov;
+      if(service) service.hidden = !isPrivate;
+      if(!isGov) resetChoice('govType');
+      if(!isPrivate) resetChoice('service');
+    }
+
+    function updateApplicantFields(){
+      const isResident = data.applicant === 'مقيم';
+      const lbl = q('#idLabel');
+      if(lbl) lbl.textContent = isResident ? 'رقم الإقامة' : 'رقم الهوية الوطنية';
+      const iq = fieldEl('iqamaExpiry');
+      if(iq) iq.hidden = !isResident;
+      idWarnAck = false;
+      if(q('#nationalId').value.length === 10) validateNationalId(true);
+    }
+
+    /* ---------------- ربط الأحداث ---------------- */
+    qa('.choices').forEach(group => {
+      group.addEventListener('click',function(e){
+        const btn = e.target.closest('.choice');
+        if(!btn || !group.contains(btn)) return;
+        e.preventDefault();
+        group.querySelectorAll('.choice').forEach(item => {
+          item.classList.remove('selected');
+          item.setAttribute('aria-pressed','false');
+        });
+        btn.classList.add('selected');
+        btn.setAttribute('aria-pressed','true');
+        const name = group.dataset.name;
+        data[name] = btn.dataset.val || '';
+        clearError(name);
+        if(name === 'workType') updateWorkFields();
+        if(name === 'applicant') updateApplicantFields();
+      });
+    });
+
+    function numericInput(id,onChange){
+      const el = q('#'+id);
+      if(!el) return;
+      el.addEventListener('input',function(){
+        const clean = digits(el.value);
+        if(el.value !== clean) el.value = clean;
+        if(onChange) onChange();
+      });
+    }
+
+    const fullName = q('#fullName');
+    if(fullName){
+      fullName.addEventListener('input',function(){
+        data.fullName = fullName.value;
+        if(fieldEl('fullName')?.classList.contains('has-error')) validateName(true);
+      });
+    }
+
+    numericInput('phone',function(){ if(fieldEl('phone')?.classList.contains('has-error')) validatePhone(true); });
+    const phone = q('#phone');
+    if(phone){
+      phone.addEventListener('blur',function(){
+        const clean = normalizePhone(phone.value);
+        if(/^5\d{8}$/.test(clean)){ phone.value = clean; data.phone = clean; }
+      });
+    }
+    numericInput('age',function(){ if(fieldEl('age')?.classList.contains('has-error')) validateAge(true); });
+    numericInput('nationalId',function(){
+      idWarnAck = false;
+      if(q('#nationalId').value.length === 10) validateNationalId(true);
+      else clearError('nationalId');
+    });
+    const iqama = q('#iqamaExpiry');
+    if(iqama) iqama.addEventListener('change',function(){ validateIqama(true); });
+    numericInput('salary',function(){ if(fieldEl('salary')?.classList.contains('has-error')) validateSalary(true); renderEstimate(); });
+    numericInput('obligations',function(){ if(fieldEl('obligations')?.classList.contains('has-error')) validateObligations(true); renderEstimate(); });
+
+    const terms = q('#terms');
+    if(terms) terms.addEventListener('change',function(){ validateTerms(terms.checked); });
+    const termsLink = q('#termsLink');
+    if(termsLink){
+      if(NS_CFG.termsUrl) termsLink.href = NS_CFG.termsUrl;
+      else termsLink.addEventListener('click',function(e){ e.preventDefault(); });
+    }
+
+    // Cloudflare Turnstile (اختياري)
+    if(NS_CFG.turnstileSiteKey){
+      const cf = fieldEl('captcha');
+      if(cf) cf.hidden = false;
+      window.nsTurnstileReady = function(){
+        if(!window.turnstile) return;
+        window.turnstile.render('#nsTurnstile',{
+          sitekey: NS_CFG.turnstileSiteKey,
+          language: 'ar',
+          callback: function(token){ data.cf_turnstile = token; clearError('captcha'); },
+          'expired-callback': function(){ data.cf_turnstile = ''; }
+        });
+      };
+      if(!document.querySelector('script[data-ns-turnstile]')){
+        const s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=nsTurnstileReady&render=explicit';
+        s.async = true; s.defer = true; s.setAttribute('data-ns-turnstile','1');
+        document.head.appendChild(s);
+      }
+    }
+
+    const website = q('#nsWebsite');
+    if(website) website.addEventListener('input',function(){ data.website = website.value; });
+
+    qa('[data-back]').forEach(btn => {
+      btn.addEventListener('click',function(e){
+        e.preventDefault();
+        showStep(Number(btn.dataset.back));
+      });
+    });
+
+    function trackEvent(name,params){
+      if(typeof window.trackAll === 'function'){
+        try{ window.trackAll(name,params); }catch(e){}
+      }
+    }
+    const trackBase = () => ({
+      content_name:'تحقق أهلية تمويل نطاق ستور',
+      content_category:'تمويل',
+      currency:'SAR',
+      value:NS_CFG.trackValue
+    });
+
+    /* ---------------- الخطوة 1 ---------------- */
+    const next1 = q('#next1');
+    if(next1){
+      next1.addEventListener('click',async function(e){
+        e.preventDefault();
+        if(next1.disabled) return;
+        if(!validateStep(1,true)){ focusFirstError(); return; }
+
+        // تنبيه رقم الهوية: أول ضغطة تنبّه، الثانية تكمل
+        if(data.id_checksum === '0' && !idWarnAck){
+          idWarnAck = true;
+          showWarn('nationalId','تنبيه: قد يكون الرقم الذي أدخلته غير صحيح. راجعه، أو اضغط التالي مرة ثانية للمتابعة.');
+          q('#nationalId').focus();
+          return;
+        }
+
+        const fails = ruleFails(1);
+        if(fails.length){ rejectLocal('step1',fails); return; }
+
+        trackEvent('START_CHECKOUT',trackBase());
+
+        if(!await guardStep('step1',next1)) return;
+        showStep(2);
+      });
+    }
+
+    /* ---------------- الخطوة 2 ---------------- */
+    const next2 = q('#next2');
+    if(next2){
+      next2.addEventListener('click',async function(e){
+        e.preventDefault();
+        if(next2.disabled) return;
+        if(!validateStep(2,true)){ focusFirstError(); return; }
+
+        const fails = ruleFails(2);
+        if(fails.length){ rejectLocal('step2',fails); return; }
+
+        if(!await guardStep('step2',next2)) return;
+        showStep(3);
+        trackEvent('ADD_BILLING',trackBase());
+      });
+    }
+
+    /* ---------------- الإرسال ---------------- */
+    const submitBtn = q('#submitBtn');
+    if(submitBtn){
+      submitBtn.addEventListener('click',async function(e){
+        e.preventDefault();
+        if(submitBtn.disabled) return;
+
+        if(!validateStep(3,true)){ focusFirstError(); return; }
+        if(!validateStep(1,true)){ showStep(1); setTimeout(focusFirstError,50); return; }
+        if(!validateStep(2,true)){ showStep(2); setTimeout(focusFirstError,50); return; }
+
+        const fails = ruleFails(3);
+        if(fails.length){ rejectLocal('step3',fails); return; }
+
+        const lead = scoreLead();
+
+        // بوت: نعرض نجاح وهمي بدون إرسال أي شي
+        if(data.website){ showSuccess(null); return; }
+
+        if(!await guardStep('step3',submitBtn)) return;
+
+        const lines = [
+          '*طلب تحقق من الأهلية - نطاق ستور*',
+          'الاسم: ' + data.fullName,
+          'الجوال: ' + data.phone,
+          'العمر: ' + data.age,
+          'صفة المقدم: ' + data.applicant,
+          (data.applicant === 'مقيم' ? 'رقم الإقامة: ' : 'رقم الهوية: ') + data.nationalId,
+          (data.applicant === 'مقيم' ? 'انتهاء الإقامة: ' + data.iqamaExpiry : ''),
+          'جهة العمل: ' + data.workType,
+          (data.workType === 'حكومي' ? 'نوع الوظيفة الحكومية: ' + data.govType : ''),
+          (data.workType === 'خاص' ? 'مدة الخدمة: ' + data.service : ''),
+          'الراتب: ' + data.salary,
+          'الالتزامات الشهرية: ' + data.obligations,
+          'تمويل عقاري حالي: ' + data.mortgage,
+          'تعثّر في سمة: ' + data.simah
+        ];
+
+        const waUrl = 'https://wa.me/' + NS_CFG.whatsapp + '?text=' + encodeURIComponent(lines.filter(Boolean).join('\n'));
+        showSuccess(waUrl);
+
+        const orderParams = Object.assign(trackBase(),{
+          content_name:'طلب تمويل نطاق ستور',
+          content_category:data.workType || 'تمويل',
+          num_items:1
+        });
+        trackEvent('SIGN_UP',orderParams);
+        trackEvent('SUBSCRIBE',orderParams);
+        trackEvent('COMPLETE_REGISTRATION',orderParams);
+        // العملاء الأقوى فقط: حدث إضافي تقدر تحسّن عليه حملاتك
+        if(lead.tier === 'hot') trackEvent('PLACE_AN_ORDER',orderParams);
+      });
+    }
+
+    function showSuccess(waUrl){
+      hideStepper();
+      keepFormInView();
+      const formBody = q('#formBody');
+      if(!formBody) return;
+      formBody.innerHTML = `
+        <div class="success">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <h3>بياناتك مؤهلة مبدئيًا</h3>
+          <p style="color:#5b6783">لن يتم إرسال أي بيانات عبر واتساب إلا بعد ضغطك على الزر أدناه.</p>
+          <button type="button" class="store-btn" id="sendWa">إرسال الطلب عبر واتساب</button>
+        </div>
+      `;
+      const sendBtn = formBody.querySelector('#sendWa');
+      if(sendBtn){
+        sendBtn.addEventListener('click',function(){
+          if(waUrl){
+            const wa = window.open(waUrl,'_blank');
+            if(!wa) window.location.href = waUrl;
+          }
+          const h = formBody.querySelector('h3');
+          const para = formBody.querySelector('p');
+          if(h) h.textContent = 'تم فتح واتساب';
+          if(para) para.textContent = 'أرسل الرسالة من واتساب وسنراجع بياناتك ونتواصل معك خلال دقائق.';
+          sendBtn.textContent = 'فتح واتساب مرة أخرى';
+        });
+      }
+    }
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded',initNitaqForm,{once:true});
+  }else{
+    initNitaqForm();
+  }
+
+  if(window.elementorFrontend && window.elementorFrontend.hooks){
+    window.elementorFrontend.hooks.addAction('frontend/element_ready/html.default',initNitaqForm);
+  }
+})();
+</script>
